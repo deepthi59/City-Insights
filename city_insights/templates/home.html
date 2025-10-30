@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>City Insights</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 50%, #06b6d4 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(16px);
+      border-radius: 20px;
+      padding: 40px 45px 48px;
+      max-width: 520px;
+      width: 100%;
+      color: #fff;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.25);
+    }
+    h1 {
+      font-size: 2.6rem;
+      margin-bottom: 10px;
+      line-height: 1.1;
+    }
+    p.subtitle {
+      margin-top: 0;
+      margin-bottom: 30px;
+      color: rgba(255,255,255,0.8);
+    }
+    .btn-primary {
+      background: #f97316;
+      color: #fff;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 10px 25px rgba(249,115,22,0.45);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(249,115,22,0.5);
+    }
+    .links {
+      margin-top: 25px;
+      font-size: 0.9rem;
+    }
+    .links a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      margin-right: 15px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(15, 23, 42, 0.4);
+      color: #fff;
+      padding: 5px 16px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">city insights · realtime</div>
+    <h1>Explore places in your city</h1>
+    <p class="subtitle">
+      Pick a city, pick a category, we’ll pull real spots from Google Places. Super quick for your project demo.
+    </p>
+    <!-- THIS is the only main button you asked for -->
+    <a class="btn-primary" href="{{ url_for('realtime') }}">View Places</a>
+
+    <!-- Extra links (can hide if you don't want) -->
+    <div class="links">
+      <a href="{{ url_for('cities') }}">Cities</a>
+      <a href="{{ url_for('categories') }}">Categories</a>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Categories</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f3f5f9; }
+    .topbar { background: #0f2940; color: #fff; height: 48px; display:flex; align-items:center; justify-content:space-between; padding:0 28px; }
+    .top-links a { color: #fff; text-decoration:none; margin-left:15px; }
+    table { background:#fff; margin:30px auto; border-collapse: collapse; min-width: 400px; }
+    th, td { padding: 10px 14px; border: 1px solid #e5e7eb; }
+    th { background: #eef2f7; text-align:left; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div>City Insights</div>
+    <div class="top-links">
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('realtime') }}">Places</a>
+      <a href="{{ url_for('cities') }}">Cities</a>
+      <a href="{{ url_for('categories') }}">Categories</a>
+    </div>
+  </div>
+
+  <h2 style="margin: 28px 28px 10px;">Categories</h2>
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+    </tr>
+    {% for cat in categories %}
+    <tr>
+      <td>{{ cat.category_id }}</td>
+      <td>{{ cat.name }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</body>
+</html>
